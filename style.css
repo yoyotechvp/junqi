@@ -112,8 +112,9 @@ h1 {
 
 .piece {
     width: 55px;
-    height: 55px;
-    border: 2px solid #333;
+    height: 35px;
+    border: 1px solid #333;
+    border-radius: 3px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -122,6 +123,7 @@ h1 {
     cursor: pointer;
     transition: all 0.2s;
     position: relative;
+    background-color: #f5f5f5;
 }
 
 .piece:hover {
@@ -130,53 +132,32 @@ h1 {
 }
 
 .piece.player {
-    background-color: #e3f2fd;
-    color: #1976d2;
-    border-color: #1976d2;
+    color: #000000;
+    border-color: #000000;
 }
 
 .piece.computer {
-    background-color: #ffebee;
-    color: #c62828;
-    border-color: #c62828;
+    color: #8B0000;
+    border-color: #8B0000;
 }
 
 .piece.hidden {
-    background-color: #f5f5f5;
     color: transparent;
     border-color: #999;
 }
 
 .piece.hidden::after {
-    content: "陆战棋";
+    content: "";
     position: absolute;
-    color: #666;
-    font-size: 10px;
-    text-align: center;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #666;
+    border-radius: 2px;
 }
 
 .piece.selected {
     box-shadow: 0 0 0 3px yellow;
     background-color: #fff3cd;
-}
-
-/* 特殊棋子样式 */
-.piece[data-type="军旗"] {
-    background-color: #fff3cd;
-    color: #856404;
-    border-color: #856404;
-}
-
-.piece[data-type="地雷"] {
-    background-color: #f3e5f5;
-    color: #7b1fa2;
-    border-color: #7b1fa2;
-}
-
-.piece[data-type="炸弹"] {
-    background-color: #ffecb3;
-    color: #f57c00;
-    border-color: #f57c00;
 }
 
 .cell.flag {
@@ -191,13 +172,47 @@ h1 {
     background-color: #ff5722;
 }
 
-.cell.water {
-    background-color: #1E90FF;
-    cursor: not-allowed;
-    border-color: #191970;
+.cell.camp {
+    background-color: #98FB98;
+    border-color: #228B22;
+}
+
+.cell.railway {
+    background-color: #DEB887;
+    border-color: #8B4513;
+    position: relative;
+}
+
+.cell.railway::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #8B4513;
+    transform: translateY(-50%);
+}
+
+.cell.railway::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: #8B4513;
+    transform: translateX(-50%);
 }
 
 .cell.headquarters {
     background-color: #8B4513;
     border-color: #654321;
+    font-weight: bold;
+    color: white;
+}
+
+.cell.headquarters::after {
+    content: '大本营';
+    font-size: 10px;
 }
