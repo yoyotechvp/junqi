@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>军旗游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>军旗游戏</h1>
+        <div class="game-info">
+            <div class="player-info">
+                <h2>玩家</h2>
+                <div class="piece-count">剩余棋子: <span id="player-pieces">25</span></div>
+            </div>
+            <div class="status">
+                <div id="status-message">游戏开始，玩家先行</div>
+                <button id="restart-btn">重新开始</button>
+            </div>
+            <div class="player-info">
+                <h2>电脑</h2>
+                <div class="piece-count">剩余棋子: <span id="computer-pieces">25</span></div>
+            </div>
+        </div>
+        <div class="board-container">
+            <div class="board" id="game-board"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
