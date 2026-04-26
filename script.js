@@ -27,17 +27,35 @@ class JunqiGame {
             }
         }
 
-        // 放置水域
-        const waterPositions = [
-            [1, 1], [1, 3], [2, 1], [2, 3],
-            [7, 1], [7, 3], [8, 1], [8, 3]
+        // 放置行营
+        const campPositions = [
+            [0, 1], [0, 3], [2, 0], [2, 2], [2, 4],
+            [7, 0], [7, 2], [7, 4], [9, 1], [9, 3]
         ];
-        waterPositions.forEach(([row, col]) => {
+        campPositions.forEach(([row, col]) => {
             const cell = document.querySelector(`.cell[data-row="${row}"][data-col="${col}"]`);
-            cell.classList.add('water');
+            cell.classList.add('camp');
         });
 
-        // 放置司令部
+        // 放置铁路
+        const railwayPositions = [
+            [0, 0], [0, 2], [0, 4],
+            [1, 0], [1, 2], [1, 4],
+            [2, 1], [2, 3],
+            [3, 0], [3, 2], [3, 4],
+            [4, 0], [4, 2], [4, 4],
+            [5, 0], [5, 2], [5, 4],
+            [6, 0], [6, 2], [6, 4],
+            [7, 1], [7, 3],
+            [8, 0], [8, 2], [8, 4],
+            [9, 0], [9, 2], [9, 4]
+        ];
+        railwayPositions.forEach(([row, col]) => {
+            const cell = document.querySelector(`.cell[data-row="${row}"][data-col="${col}"]`);
+            cell.classList.add('railway');
+        });
+
+        // 放置大本营
         const headquartersPositions = [[0, 2], [9, 2]];
         headquartersPositions.forEach(([row, col]) => {
             const cell = document.querySelector(`.cell[data-row="${row}"][data-col="${col}"]`);
@@ -169,6 +187,8 @@ class JunqiGame {
         if (!piece.revealed) {
             piece.revealed = true;
             this.renderPiece(row, col, piece);
+            // 翻棋后切换到电脑回合
+            this.switchPlayer();
             return;
         }
 
@@ -330,10 +350,29 @@ class JunqiGame {
     }
 
     computerMove() {
-        // 简单的电脑AI逻辑
-        const validMoves = [];
+        // 检查是否有未揭示的电脑棋子
+        const hiddenPieces = [];
+        for (let row = 0; row < 10; row++) {
+            for (let col = 0; col < 5; col++) {
+                const piece = this.board[row][col];
+                if (piece && piece.owner === 'computer' && !piece.revealed) {
+                    hiddenPieces.push({ row, col, piece });
+                }
+            }
+        }
 
-        // 收集所有电脑棋子
+        // 如果有未揭示的棋子，随机选择一个揭示
+        if (hiddenPieces.length > 0) {
+            const randomPiece = hiddenPieces[Math.floor(Math.random() * hiddenPieces.length)];
+            randomPiece.piece.revealed = true;
+            this.renderPiece(randomPiece.row, randomPiece.col, randomPiece.piece);
+            // 揭示后切换回玩家回合
+            this.switchPlayer();
+            return;
+        }
+
+        // 收集所有电脑棋子的有效移动
+        const validMoves = [];
         for (let row = 0; row < 10; row++) {
             for (let col = 0; col < 5; col++) {
                 const piece = this.board[row][col];
