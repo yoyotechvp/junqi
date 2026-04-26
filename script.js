@@ -165,6 +165,13 @@ class JunqiGame {
 
         if (piece.owner !== this.currentPlayer) return;
 
+        // 翻棋逻辑：如果棋子未揭示，则先揭示
+        if (!piece.revealed) {
+            piece.revealed = true;
+            this.renderPiece(row, col, piece);
+            return;
+        }
+
         if (this.selectedPiece) {
             this.deselectPiece();
         }
